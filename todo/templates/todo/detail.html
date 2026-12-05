@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <title>{{ title }} — Metrica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { display: grid; min-height: 100vh; place-items: center; margin: 0; padding: 22px; background: #f4f3ed; color: #171915; font-family: "DM Sans", sans-serif; }
+    .detail-card { width: min(660px, 100%); overflow: hidden; border: 1px solid #e5e4dc; border-radius: 22px; background: #fbfaf7; box-shadow: 0 24px 70px rgba(24,27,20,.09); }
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; background: #171915; color: white; }
+    .brand { display: flex; align-items: center; gap: 9px; font-family: "Manrope", sans-serif; font-size: 15px; font-weight: 800; }
+    .mark { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; background: #c9f27b; color: #171915; }
+    .mark svg { width: 16px; }
+    .back { color: #c1c4ba; font-size: 12px; text-decoration: none; }
+    .content { padding: clamp(24px, 6vw, 42px); }
+    .eyebrow { margin: 0 0 10px; color: #7d8077; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    h1 { margin: 0 0 19px; font-family: "Manrope", sans-serif; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; letter-spacing: -1.5px; overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 27px; }
+    .badge { border-radius: 999px; padding: 7px 10px; background: #edf4dd; color: #617448; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .badge.work { background: #edf1fd; color: #5d729f; }
+    .badge.health { background: #fff0e9; color: #9c6049; }
+    .badge.learning { background: #f1edfc; color: #7562a1; }
+    .badge.status { background: #efeee8; color: #686c61; }
+    .details { min-height: 70px; color: #686c61; font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .date { margin: 24px 0 0; border-top: 1px solid #e5e4dc; padding-top: 16px; color: #7d8077; font-size: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; border: 0; border-radius: 10px; padding: 0 15px; font-size: 12px; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .edit { background: #171915; color: white; }
+    .toggle { background: #e9eddc; color: #53683a; }
+    .delete { background: #fff0eb; color: #ad4b31; }
+    .delete-form { margin: 0; }
+    @media (max-width: 430px) { .actions { display: grid; grid-template-columns: 1fr 1fr; } .delete-form { grid-column: 1 / -1; } .delete { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="detail-card">
+    <header class="top">
+      <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Metrica</div>
+      <a class="back" href="{% url 'todo' %}">← All tasks</a>
+    </header>
+    <section class="content">
+      <p class="eyebrow">Task details</p>
+      <h1>{{ item.title }}</h1>
+      <div class="badges">
+        <span class="badge {{ item.category }}">{{ item.get_category_display }}</span>
+        <span class="badge">{{ item.get_priority_display }} priority</span>
+        <span class="badge status">{% if item.completed %}Completed{% else %}In progress{% endif %}</span>
+      </div>
+      <div class="details">{% if item.details %}{{ item.details }}{% else %}No additional details for this task.{% endif %}</div>
+      <p class="date">Scheduled for {{ item.date|date:"l, F j, Y" }} at {{ item.date|time:"H:i" }}</p>
+      <div class="actions">
+        <a class="button edit" href="{% url 'edit' item.id %}">Edit task</a>
+        <form action="{% url 'toggle' item.id %}" method="POST">
+          {% csrf_token %}
+          <button class="button toggle" type="submit">{% if item.completed %}Mark active{% else %}Mark complete{% endif %}</button>
+        </form>
+        <form class="delete-form" action="{% url 'del' item.id %}" method="POST" onsubmit="return confirm('Delete this task?');">
+          {% csrf_token %}
+          <button class="button delete" type="submit">Delete task</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

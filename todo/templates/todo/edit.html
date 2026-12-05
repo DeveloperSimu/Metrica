@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit task — Metrica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: "DM Sans", sans-serif; color: #171915; background: #f4f3ed; }
+    .card { width: min(520px, 100%); border: 1px solid #e5e4dc; border-radius: 22px; padding: 24px; background: #fbfaf7; box-shadow: 0 24px 70px rgba(24,27,20,.09); }
+    .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    h1 { margin: 0; font-family: "Manrope", sans-serif; font-size: 22px; }
+    .back { color: #777a70; font-size: 12px; text-decoration: none; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 6px; color: #686c61; font-size: 11px; font-weight: 800; }
+    .field-control { width: 100%; border: 1px solid #e5e4dc; border-radius: 10px; outline: none; padding: 11px; background: white; color: #171915; }
+    textarea.field-control { min-height: 100px; resize: vertical; }
+    .field-control:focus { border-color: #aeb3a1; box-shadow: 0 0 0 3px rgba(23,25,21,.04); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .actions { display: flex; gap: 8px; margin-top: 16px; }
+    .button { flex: 1; height: 44px; border-radius: 11px; text-align: center; text-decoration: none; line-height: 44px; font-size: 12px; font-weight: 800; }
+    .cancel { border: 1px solid #e5e4dc; background: white; color: #686c61; }
+    .save { border: 0; background: #171915; color: white; cursor: pointer; }
+    .errorlist { margin: 5px 0 0; padding: 0; color: #b84b32; font-size: 11px; list-style: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="head">
+      <h1>Edit task</h1>
+      <a class="back" href="{% url 'todo' %}">← Back</a>
+    </div>
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in forms %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <div class="actions">
+        <a class="button cancel" href="{% url 'todo' %}">Cancel</a>
+        <button class="button save" type="submit">Save changes</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

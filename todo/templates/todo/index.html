@@ -1,188 +1,1024 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{ title }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- ✅ Bootstrap CDN -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-
-  <!-- ✅ Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-
-  <!-- ✅ Custom Style -->
+  <meta name="theme-color" content="#171915">
+  <title>{{ title }} — Personal productivity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #171915;
+      --ink-soft: #252820;
+      --cream: #f4f3ed;
+      --paper: #fbfaf7;
+      --line: #e5e4dc;
+      --muted: #7d8077;
+      --lime: #c9f27b;
+      --lime-dark: #3f5a24;
+      --orange: #ff7a59;
+      --purple: #b9a7f7;
+      --blue: #96b9ff;
+      --shadow: 0 24px 70px rgba(24, 27, 20, .09);
+    }
+
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top left, #0a0a12, #050510 80%);
-      color: #fff;
-      overflow-x: hidden;
+      margin: 0;
       min-height: 100vh;
-      animation: bgPulse 10s infinite alternate;
+      overflow-x: hidden;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 218px minmax(0, 1fr);
+      min-height: 100vh;
     }
 
-    @keyframes bgPulse {
-      0% { background: radial-gradient(circle at top left, #0a0a12, #050510 80%); }
-      100% { background: radial-gradient(circle at top right, #101030, #0a0a20 80%); }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      height: 100vh;
+      flex-direction: column;
+      padding: 24px 18px;
+      background: var(--ink);
+      color: white;
     }
 
-    h1 {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      margin: 0 8px 34px;
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .brand-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--lime);
+      color: var(--ink);
+      transform: rotate(-4deg);
+    }
+    .brand-icon svg { width: 21px; }
+
+    .nav-label {
+      margin: 0 10px 8px;
+      color: #777b70;
+      font-size: 10px;
       font-weight: 700;
-      color: #00f5ff;
-      text-shadow: 0 0 20px #00f5ff, 0 0 40px #0078ff;
-      letter-spacing: 2px;
-      margin-top: 30px;
-      transition: all 0.4s ease;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
-
-    h1:hover {
-      transform: scale(1.05);
-      text-shadow: 0 0 30px #00f5ff, 0 0 60px #0078ff;
+    .nav-list {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 25px;
+      padding: 0;
+      list-style: none;
     }
-
-    /* ✅ Neon Card */
-    .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      backdrop-filter: blur(16px) saturate(180%);
-      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-      padding: 2%;
-      margin-bottom: 25px;
-      transition: all 0.5s ease;
-      transform-style: preserve-3d;
-    }
-
-    .card:hover {
-      transform: rotateY(5deg) translateY(-10px);
-      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 60px rgba(0, 120, 255, 0.5);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .card hr {
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    /* ✅ Neon Form */
-    .submit_form {
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 20px;
-      box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
-      backdrop-filter: blur(14px) saturate(150%);
-      animation: glowPulse 4s infinite alternate;
-    }
-
-    @keyframes glowPulse {
-      0% { box-shadow: 0 0 20px #00ffcc; }
-      100% { box-shadow: 0 0 40px #00ffcc; }
-    }
-
-    input, textarea, select {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 10px;
-      outline: none;
-      box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
-      transition: all 0.3s ease;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
-      transform: scale(1.02);
-    }
-
-    /* ✅ Neon Buttons */
-    .btn-primary {
-      background: linear-gradient(90deg, #00ffcc, #0078ff);
-      border: none;
-      border-radius: 10px;
-      color: #000;
+    .nav-link {
+      display: flex;
+      height: 43px;
+      align-items: center;
+      gap: 11px;
+      border-radius: 11px;
+      padding: 0 11px;
+      color: #acafa5;
+      font-size: 13px;
       font-weight: 600;
-      padding: 10px 20px;
-      transition: all 0.4s ease;
-      box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      text-decoration: none;
+      transition: .18s ease;
+    }
+    .nav-link:hover { color: white; background: rgba(255,255,255,.055); }
+    .nav-link.active { background: var(--ink-soft); color: white; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+    .nav-link svg { width: 17px; }
+    .nav-count {
+      margin-left: auto;
+      min-width: 24px;
+      border-radius: 999px;
+      padding: 3px 7px;
+      background: rgba(255,255,255,.07);
+      color: #cfd1c8;
+      font-size: 10px;
+      text-align: center;
     }
 
-    .btn-primary:hover {
-      background: linear-gradient(90deg, #00e6b8, #0088ff);
-      box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
-      transform: scale(1.08);
-    }
-
-    .alert {
-      background: rgba(0, 255, 255, 0.1);
-      border: 1px solid rgba(0, 255, 255, 0.3);
-      color: #00fff6;
-      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
-    }
-
-    /* ✅ Scrollbar */
-    ::-webkit-scrollbar {
+    .category-dot {
       width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    .category-dot.work { background: var(--blue); }
+    .category-dot.health { background: var(--orange); }
+    .category-dot.learning { background: var(--purple); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 18px 8px 2px;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #3b3e35;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .profile strong { display: block; font-size: 12px; }
+    .profile span { color: #858980; font-size: 10px; }
+    .logout-form { margin: 0 0 0 auto; }
+    .logout-button {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 9px;
+      padding: 7px 9px;
+      background: transparent;
+      color: #b8bbb2;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .logout-button:hover { border-color: rgba(255,255,255,.3); color: white; }
+    .top-logout { margin: 0; }
+    .top-logout button {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #00ffff, #0077ff);
-      border-radius: 6px;
+    .workspace {
+      min-width: 0;
+      padding: 26px 32px 44px;
+    }
+
+    .topbar {
+      display: flex;
+      height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .breadcrumb strong { color: var(--ink); }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+      transition: .18s ease;
+    }
+    .icon-button:hover { background: white; color: var(--ink); transform: translateY(-1px); }
+    .icon-button svg { width: 16px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .welcome-card {
+      position: relative;
+      min-height: 154px;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 28px 30px;
+      background: var(--ink);
+      color: white;
+    }
+    .welcome-card::after {
+      position: absolute;
+      right: -75px;
+      bottom: -120px;
+      width: 260px;
+      height: 260px;
+      border: 54px solid rgba(201,242,123,.08);
+      border-radius: 50%;
+      content: "";
+    }
+    .welcome-card .eyebrow {
+      margin: 0 0 10px;
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    .welcome-card h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 3.3vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -2.2px;
+    }
+
+    .progress-card {
+      display: flex;
+      min-height: 154px;
+      align-items: center;
+      gap: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 24px;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(38,40,32,.035);
+    }
+    .progress-ring {
+      --progress: {{ progress }};
+      display: grid;
+      width: 100px;
+      height: 100px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--lime) calc(var(--progress) * 1%), #e9e8df 0);
+    }
+    .progress-ring::before {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
+    .progress-ring span {
+      position: relative;
+      z-index: 1;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .progress-copy strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Manrope", sans-serif;
+      font-size: 17px;
+    }
+    .progress-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .metric {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 17px;
+      background: rgba(255,255,255,.58);
+    }
+    .metric-label { color: var(--muted); font-size: 11px; }
+    .metric-value {
+      margin-top: 3px;
+      font-family: "Manrope", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .metric-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 11px;
+      background: #ecebe4;
+      color: #6b6d64;
+    }
+    .metric:nth-child(2) .metric-icon { background: #edf4dd; color: #647c3d; }
+    .metric:nth-child(3) .metric-icon { background: #f7e6df; color: #a85e47; }
+    .metric-icon svg { width: 17px; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 312px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .task-panel, .composer {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 12px 40px rgba(38,40,32,.04);
+    }
+    .task-panel { overflow: hidden; }
+
+    .panel-head {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px 12px 20px;
+    }
+    .panel-title {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      letter-spacing: -.5px;
+    }
+    .panel-tools { display: flex; align-items: center; gap: 7px; }
+    .search-box { position: relative; }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      width: 14px;
+      transform: translateY(-50%);
+      color: #9a9c94;
+    }
+    .search-box input {
+      width: 172px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      padding: 0 10px 0 34px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .search-box input:focus { border-color: #babdaf; box-shadow: 0 0 0 3px rgba(23,25,21,.04); }
+    .sort-select {
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      padding: 0 28px 0 10px;
+      background: white;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #efeee8;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .filter-chip:hover { color: var(--ink); }
+    .filter-chip.active { border-color: var(--ink); background: var(--ink); color: white; }
+
+    .task-list { min-height: 170px; }
+    .task-card {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 88px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      transition: .18s ease;
+    }
+    .task-card:last-child { border-bottom: 0; }
+    .task-card:hover { background: #fdfcf8; }
+    .task-card.completed { opacity: .58; }
+    .task-card.completed .task-title { text-decoration: line-through; }
+
+    .toggle-form { margin: 0; }
+    .toggle-button {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      place-items: center;
+      border: 1px solid #d9dacf;
+      border-radius: 12px;
+      background: white;
+      color: transparent;
+      transition: .18s ease;
+    }
+    .toggle-button svg { width: 16px; }
+    .toggle-button:hover { border-color: #8f997e; color: #718257; }
+    .task-card.completed .toggle-button { border-color: var(--lime-dark); background: var(--lime); color: var(--lime-dark); }
+
+    .task-main { min-width: 0; }
+    .task-title-row { display: flex; align-items: center; gap: 8px; }
+    .task-title {
+      overflow: hidden;
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      letter-spacing: -.25px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .task-title a { color: inherit; text-decoration: none; }
+    .task-title a:hover { color: #647c3d; }
+    .priority-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #b1b3a9;
+    }
+    .priority-dot.high { background: var(--orange); box-shadow: 0 0 0 3px #fff0ea; }
+    .priority-dot.medium { background: #d7aa48; }
+    .task-details {
+      overflow: hidden;
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .task-meta { display: flex; align-items: center; gap: 7px; }
+    .category-badge {
+      border-radius: 999px;
+      padding: 6px 8px;
+      background: #edf4dd;
+      color: #617448;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .category-badge.work { background: #edf1fd; color: #5d729f; }
+    .category-badge.health { background: #fff0e9; color: #9c6049; }
+    .category-badge.learning { background: #f1edfc; color: #7562a1; }
+    .due-date {
+      min-width: 56px;
+      color: var(--muted);
+      font-size: 9px;
+      text-align: right;
+    }
+    .delete-button {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #b1b2aa;
+      opacity: 0;
+      transition: .18s ease;
+    }
+    .task-card:hover .delete-button { opacity: 1; }
+    .delete-button:hover { background: #fff0eb; color: #b94d32; }
+    .delete-button svg { width: 14px; }
+    .delete-form { margin: 0; }
+    .app-shell.focus-mode { grid-template-columns: minmax(0, 1fr); }
+    .app-shell.focus-mode .sidebar { display: none; }
+    .app-shell.focus-mode .workspace { padding-inline: clamp(20px, 5vw, 72px); }
+    .app-shell.focus-mode .composer { display: none; }
+    .app-shell.focus-mode .content-grid { grid-template-columns: 1fr; }
+    .edit-link {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 9px;
+      color: #b1b2aa;
+      opacity: 0;
+      transition: .18s ease;
+    }
+    .task-card:hover .edit-link { opacity: 1; }
+    .edit-link:hover { background: #eef1e7; color: #617448; }
+    .edit-link svg { width: 14px; }
+
+    .composer {
+      position: sticky;
+      top: 22px;
+      padding: 18px;
+    }
+    .composer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .composer-head h2 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+    }
+    .composer-head span {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--lime);
+      color: var(--lime-dark);
+      font-size: 18px;
+    }
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      margin: 0 0 6px 2px;
+      color: #686c61;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .field-control {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      padding: 10px 11px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+      transition: .18s ease;
+    }
+    textarea.field-control { min-height: 74px; resize: vertical; }
+    .field-control:focus { border-color: #aeb3a1; box-shadow: 0 0 0 3px rgba(23,25,21,.04); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .submit-button {
+      display: flex;
+      width: 100%;
+      height: 43px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(23,25,21,.12);
+      transition: .18s ease;
+    }
+    .submit-button:hover { background: #30332b; transform: translateY(-1px); }
+    .submit-button svg { width: 15px; }
+    .errorlist { margin: 5px 0 0; padding: 0; color: #b84b32; font-size: 10px; list-style: none; }
+
+    .clear-button {
+      margin: 10px 16px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .clear-button:hover { color: #b94d32; }
+
+    .empty-state {
+      display: grid;
+      min-height: 170px;
+      place-items: center;
+      padding: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 14px; }
+    [hidden] { display: none !important; }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      max-width: 320px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      animation: toast-in .3s ease both;
+    }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1120px) {
+      .hero { grid-template-columns: 1fr 330px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 280px; }
+    }
+    @media (max-width: 920px) {
+      .app-shell { grid-template-columns: 76px minmax(0,1fr); }
+      .sidebar { align-items: center; padding: 20px 10px; }
+      .brand { margin: 0 0 28px; }
+      .brand-name, .nav-label, .nav-link span:not(.nav-count), .nav-count, .profile div, .sidebar-footer { display: none; }
+      .nav-list { width: 100%; }
+      .nav-link { justify-content: center; padding: 0; }
+      .category-dot { margin: 0; }
+      .hero { grid-template-columns: 1fr; }
+      .progress-card { min-height: 120px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .composer { position: static; grid-row: 1; }
+    }
+    @media (max-width: 620px) {
+      .app-shell { display: block; }
+      .sidebar {
+        position: fixed;
+        z-index: 25;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        width: auto;
+        height: 62px;
+        flex-direction: row;
+        border-radius: 18px;
+        padding: 8px;
+        box-shadow: 0 16px 40px rgba(23,25,21,.25);
+      }
+      .brand, .nav-label, .sidebar-footer { display: none; }
+      .nav-list { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin: 0; }
+      .nav-list:last-of-type { display: none; }
+      .nav-link { height: 46px; }
+      .nav-link svg { width: 18px; }
+      .workspace { padding: 14px 12px 92px; }
+      .topbar { margin-bottom: 14px; }
+      .welcome-card { min-height: 136px; padding: 22px; }
+      .hero { margin-bottom: 12px; }
+      .metric-row { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .metric { min-height: 66px; padding: 10px; }
+      .metric-icon { display: none; }
+      .metric-value { font-size: 20px; }
+      .progress-card { display: none; }
+      .panel-head { align-items: flex-start; flex-direction: column; padding: 14px; }
+      .panel-tools { width: 100%; }
+      .search-box { flex: 1; }
+      .search-box input { width: 100%; }
+      .sort-select { max-width: 105px; }
+      .task-card { grid-template-columns: 38px minmax(0,1fr) auto; padding: 11px 12px; }
+      .category-badge { display: none; }
+      .due-date { display: none; }
+      .delete-button { opacity: 1; }
+      .composer { padding: 14px; }
     }
   </style>
 </head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Metrica</span>
+      </div>
 
-<body class="container-fluid">
+      <p class="nav-label">Workspace</p>
+      <ul class="nav-list">
+        <li><a class="nav-link {% if current_view == 'all' %}active{% endif %}" href="?view=all"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>All tasks</span><b class="nav-count">{{ total_tasks }}</b></a></li>
+        <li><a class="nav-link {% if current_view == 'today' %}active{% endif %}" href="?view=today"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Today</span></a></li>
+        <li><a class="nav-link {% if current_view == 'completed' %}active{% endif %}" href="?view=completed"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Completed</span><b class="nav-count">{{ completed_tasks }}</b></a></li>
+      </ul>
 
-  {% if messages %}
-  {% for message in messages %}
-  <div class="alert alert-info text-center">
-    <strong>{{ message }}</strong>
-  </div>
-  {% endfor %}
-  {% endif %}
+      <p class="nav-label">Categories</p>
+      <ul class="nav-list">
+        <li><a class="nav-link {% if current_category == 'personal' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&category=personal&priority={{ current_priority }}"><i class="category-dot personal"></i><span>Personal</span><b class="nav-count">{{ category_counts.personal|default:0 }}</b></a></li>
+        <li><a class="nav-link {% if current_category == 'work' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&category=work&priority={{ current_priority }}"><i class="category-dot work"></i><span>Work</span><b class="nav-count">{{ category_counts.work|default:0 }}</b></a></li>
+        <li><a class="nav-link {% if current_category == 'health' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&category=health&priority={{ current_priority }}"><i class="category-dot health"></i><span>Health</span><b class="nav-count">{{ category_counts.health|default:0 }}</b></a></li>
+        <li><a class="nav-link {% if current_category == 'learning' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&category=learning&priority={{ current_priority }}"><i class="category-dot learning"></i><span>Learning</span><b class="nav-count">{{ category_counts.learning|default:0 }}</b></a></li>
+      </ul>
 
-  <center class="row">
-    <h1>⚡ TODO List ⚡</h1>
-    <hr />
-  </center>
+      <div class="sidebar-footer">
+        <div class="profile">
+          <span class="avatar">{{ request.user.username|slice:":2"|upper }}</span>
+          <div><strong>{{ request.user.username }}</strong><span>Personal account</span></div>
+          <form class="logout-form" action="{% url 'logout' %}" method="POST">
+            {% csrf_token %}
+            <button class="logout-button" type="submit">Sign out</button>
+          </form>
+        </div>
+      </div>
+    </aside>
 
-  <div class="row">
-    <div class="col-md-8">
-      {% for i in list %}
-      <div class="card">
-        <center><h3>{{ i.title }}</h3></center>
-        <hr/>
-        <p><b>Date:</b> {{ i.date }}</p>
-        <hr/>
-        <p>{{ i.details }}</p>
-        <form action="/del/{{ i.id }}" method="POST" style="margin-top:10px;">
-          {% csrf_token %}
-          <button value="remove" type="submit" class="btn btn-primary pull-right">
-            <span class="glyphicon glyphicon-trash"></span> Remove
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace / <strong>{% if current_view == "today" %}Today{% elif current_view == "completed" %}Completed{% else %}Overview{% endif %}</strong></div>
+        <div class="top-actions">
+          <form class="top-logout" action="{% url 'logout' %}" method="POST">
+            {% csrf_token %}
+            <button type="submit">Sign out</button>
+          </form>
+          <button class="icon-button" type="button" aria-label="Focus view" title="Focus view" id="focus-button">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-        </form>
-      </div>
-      {% endfor %}
-    </div>
+        </div>
+      </header>
 
-    <div class="col-md-4">
-      <div class="submit_form">
-        <form method="POST">
-          {% csrf_token %}
-          {{ forms }}
-          <center>
-            <input type="submit" class="btn btn-primary" value="➕ Add Task" />
-          </center>
-        </form>
-      </div>
-    </div>
+      {% if messages %}
+        {% for message in messages %}<div class="toast" role="status">{{ message }}</div>{% endfor %}
+      {% endif %}
+
+      <section class="hero">
+        <div class="welcome-card">
+          <p class="eyebrow">{% now "l, j F" %}</p>
+          <h1>Turn intention into momentum.</h1>
+        </div>
+        <div class="progress-card">
+          <div class="progress-ring" style="--progress: {{ progress }}"><span>{{ progress }}%</span></div>
+          <div class="progress-copy">
+            <strong>Daily progress</strong>
+            <p>{{ completed_tasks }} of {{ total_tasks }} tasks completed.<br>Keep the rhythm going.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-row" aria-label="Task statistics">
+        <article class="metric">
+          <div><div class="metric-label">Total tasks</div><div class="metric-value">{{ total_tasks }}</div></div>
+          <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </article>
+        <article class="metric">
+          <div><div class="metric-label">In progress</div><div class="metric-value">{{ active_tasks }}</div></div>
+          <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        </article>
+        <article class="metric">
+          <div><div class="metric-label">Completed</div><div class="metric-value">{{ completed_tasks }}</div></div>
+          <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="task-panel">
+          <header class="panel-head">
+            <h2 class="panel-title">Task list</h2>
+            <div class="panel-tools">
+              <label class="search-box" aria-label="Search tasks">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="task-search" type="search" placeholder="Search tasks">
+              </label>
+              <select class="sort-select" id="sort-select" aria-label="Sort tasks">
+                <option value="newest" {% if current_sort == "newest" %}selected{% endif %}>Newest</option>
+                <option value="due" {% if current_sort == "due" %}selected{% endif %}>Due date</option>
+                <option value="priority" {% if current_sort == "priority" %}selected{% endif %}>Priority</option>
+              </select>
+            </div>
+          </header>
+
+          <nav class="filter-row" aria-label="Task filters">
+            <a class="filter-chip {% if not current_priority %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&category={{ current_category }}">All priorities</a>
+            <a class="filter-chip {% if current_priority == 'high' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&priority=high&category={{ current_category }}">High priority</a>
+            <a class="filter-chip {% if current_priority == 'medium' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&priority=medium&category={{ current_category }}">Medium</a>
+            <a class="filter-chip {% if current_priority == 'low' %}active{% endif %}" href="?view={{ current_view }}&sort={{ current_sort }}&priority=low&category={{ current_category }}">Low</a>
+          </nav>
+
+          <div class="task-list" id="task-list">
+            {% for i in list %}
+              <article class="task-card {% if i.completed %}completed{% endif %}" data-search="{{ i.title|lower }} {{ i.details|lower }} {{ i.category }}" data-category="{{ i.category }}" data-priority="{{ i.priority }}" data-completed="{{ i.completed|yesno:'true,false' }}" data-day="{{ i.date|date:'Y-m-d' }}" data-sort-date="{{ i.date|date:'U' }}">
+                <form class="toggle-form" action="{% url 'toggle' i.id %}" method="POST">
+                  {% csrf_token %}
+                  <button class="toggle-button" type="submit" aria-label="{% if i.completed %}Mark active{% else %}Mark complete{% endif %}" title="{% if i.completed %}Mark active{% else %}Mark complete{% endif %}">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 12.5l3.3 3.3L17.8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </form>
+                <div class="task-main">
+                  <div class="task-title-row">
+                    <h3 class="task-title"><a href="{% url 'detail' i.id %}" aria-label="Open {{ i.title }}">{{ i.title }}</a></h3>
+                    <span class="priority-dot {{ i.priority }}" title="{{ i.priority|title }} priority"></span>
+                  </div>
+                  {% if i.details %}<p class="task-details">{{ i.details }}</p>{% endif %}
+                </div>
+                <div class="task-meta">
+                  <span class="category-badge {{ i.category }}">{{ i.category }}</span>
+                  <time class="due-date" datetime="{{ i.date|date:'c' }}">{{ i.date|date:"M d"|upper }}<br>{{ i.date|time:"H:i" }}</time>
+                  <a class="edit-link" href="{% url 'edit' i.id %}" aria-label="Edit {{ i.title }}" title="Edit task">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 6.5l4 4M5 19l3.8-.7L18.5 8.6a1.9 1.9 0 000-2.7l-.4-.4a1.9 1.9 0 00-2.7 0L5.7 15.2 5 19z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <form class="delete-form" action="{% url 'del' i.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="delete-button" type="submit" aria-label="Delete {{ i.title }}" title="Delete task">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M9 9v9m6-9v9M5 6h14M8 6l1-2h6l1 2m-9 0l1 14h8l1-14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </form>
+                </div>
+              </article>
+            {% empty %}
+              <div class="empty-state" id="empty-task-list"><div><strong>No tasks here.</strong>Try another view or create a new task.</div></div>
+            {% endfor %}
+          </div>
+          <div class="empty-state" id="no-results" hidden><div><strong>No matching tasks.</strong>Change your search or filters.</div></div>
+          {% if completed_tasks %}
+            <form action="{% url 'clear_completed' %}" method="POST">
+              {% csrf_token %}
+              <button class="clear-button" type="submit">Clear completed tasks</button>
+            </form>
+          {% endif %}
+        </div>
+
+        <aside class="composer" aria-labelledby="composer-title">
+          <div class="composer-head">
+            <h2 id="composer-title">Create task</h2>
+            <span aria-hidden="true">+</span>
+          </div>
+          <form method="POST">
+            {% csrf_token %}
+            {% for field in forms %}
+              {% if field.name == "category" or field.name == "priority" %}
+                {% if field.name == "category" %}<div class="field-grid">{% endif %}
+                  <div class="field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                  </div>
+                {% if field.name == "priority" %}</div>{% endif %}
+              {% else %}
+                <div class="field">
+                  {{ field.label_tag }}
+                  {{ field }}
+                  {{ field.errors }}
+                </div>
+              {% endif %}
+            {% endfor %}
+            <button class="submit-button" type="submit">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Add task
+            </button>
+          </form>
+        </aside>
+      </section>
+    </main>
   </div>
 
+  <script>
+    const scrollPositionKey = "metrica:scroll-position";
+    const savedScrollPosition = sessionStorage.getItem(scrollPositionKey);
+
+    if (savedScrollPosition !== null) {
+      sessionStorage.removeItem(scrollPositionKey);
+      window.addEventListener("load", () => {
+        window.setTimeout(() => window.scrollTo(0, Number(savedScrollPosition)), 50);
+      }, { once: true });
+    }
+
+    document.querySelectorAll("form[method='POST']").forEach((form) => {
+      form.addEventListener("submit", () => {
+        sessionStorage.setItem(scrollPositionKey, String(window.scrollY));
+      });
+    });
+
+    const search = document.getElementById("task-search");
+    const cards = [...document.querySelectorAll(".task-card")];
+    const noResults = document.getElementById("no-results");
+    const taskList = document.getElementById("task-list");
+    const filterLinks = [...document.querySelectorAll("a[href^='?']")];
+
+    function updateFilterStyles(params) {
+      filterLinks.forEach((link) => {
+        const linkParams = new URLSearchParams(link.search);
+        const isPriority = link.closest(".filter-row") !== null;
+        const isCategory = linkParams.has("category") && linkParams.get("category") !== "";
+        const active = isPriority
+          ? (params.get("priority") || "") === (linkParams.get("priority") || "")
+          : isCategory
+          ? params.get("category") === linkParams.get("category")
+          : (params.get("view") || "all") === (linkParams.get("view") || "all");
+        link.classList.toggle("active", active);
+      });
+    }
+
+    function applyFilters(params, updateAddress) {
+      const view = params.get("view") || "all";
+      const category = params.get("category") || "";
+      const priority = params.get("priority") || "";
+      const sort = params.get("sort") || "newest";
+      const query = (search?.value || "").trim().toLowerCase();
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const completed = card.dataset.completed === "true";
+        const matchesView = view === "completed" ? completed
+          : view === "active" ? !completed
+            : view === "today" ? card.dataset.day === today
+              : true;
+        const matches = matchesView
+          && (!category || card.dataset.category === category)
+          && (!priority || card.dataset.priority === priority)
+          && card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+
+      const priorityOrder = { high: 0, medium: 1, low: 2 };
+      cards.sort((left, right) => {
+        const completionOrder = Number(left.dataset.completed === "true") - Number(right.dataset.completed === "true");
+        if (completionOrder) return completionOrder;
+        if (sort === "priority") {
+          return priorityOrder[left.dataset.priority] - priorityOrder[right.dataset.priority]
+            || Number(left.dataset.sortDate) - Number(right.dataset.sortDate);
+        }
+        return sort === "due"
+          ? Number(left.dataset.sortDate) - Number(right.dataset.sortDate)
+          : Number(right.dataset.sortDate) - Number(left.dataset.sortDate);
+      }).forEach((card) => taskList.appendChild(card));
+
+      noResults.hidden = visible !== 0 || cards.length === 0;
+      updateFilterStyles(params);
+      const sortSelect = document.getElementById("sort-select");
+      if (sortSelect) sortSelect.value = sort;
+
+      if (updateAddress) {
+        const url = new URL(window.location.href);
+        url.search = params.toString();
+        window.history.pushState({}, "", url);
+      }
+    }
+
+    filterLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const currentParams = new URLSearchParams(window.location.search);
+        const linkParams = new URLSearchParams(link.search);
+        const dimension = link.closest(".filter-row")
+          ? "priority"
+          : linkParams.has("category") && linkParams.get("category") !== ""
+            ? "category"
+            : "view";
+        const value = linkParams.get(dimension);
+        if (value) currentParams.set(dimension, value);
+        else currentParams.delete(dimension);
+        applyFilters(currentParams, true);
+      });
+    });
+
+    search?.addEventListener("input", () => {
+      applyFilters(new URLSearchParams(window.location.search), false);
+    });
+
+    document.getElementById("sort-select")?.addEventListener("change", (event) => {
+      const params = new URLSearchParams(window.location.search);
+      params.set("sort", event.target.value);
+      applyFilters(params, true);
+    });
+
+    window.addEventListener("popstate", () => {
+      applyFilters(new URLSearchParams(window.location.search), false);
+    });
+
+    applyFilters(new URLSearchParams(window.location.search), false);
+
+    document.getElementById("focus-button")?.addEventListener("click", () => {
+      document.querySelector(".sidebar")?.classList.toggle("focus-hidden");
+      document.querySelector(".app-shell")?.classList.toggle("focus-mode");
+    });
+
+    setTimeout(() => document.querySelector(".toast")?.remove(), 3600);
+  </script>
 </body>
 </html>

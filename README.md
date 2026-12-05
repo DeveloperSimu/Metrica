@@ -30,6 +30,8 @@ This project demonstrates practical backend development using **Django**, fronte
 * ❌ Delete completed or unwanted tasks
 * 📋 View all tasks in an organized list
 * 📱 Fully responsive design
+* 🔐 Account signup and login with private per-user tasks
+* ✅ Task completion, category and priority filters, search, and sorting
 * 🔐 Secure Django backend
 * 🌍 Live deployment using Render
 
@@ -50,7 +52,8 @@ This project demonstrates practical backend development using **Django**, fronte
 
 ### 🔹 Database
 
-* **SQLite3** – Lightweight database (development)
+* **SQLite3** – Lightweight local development database
+* **PostgreSQL** – Persistent multi-user production database via `DATABASE_URL`
 
 ### 🔹 Version Control & Deployment
 
@@ -206,3 +209,47 @@ If you like this project:
 ---
 
 > 💡 *"A simple Todo app becomes powerful when built with clean architecture and deployed professionally."*
+
+## Accounts and private tasks
+
+Users can create an account at `/accounts/signup/` and sign in at
+`/accounts/login/`. Every task is stored with its owner; users can only list,
+edit, complete, or delete their own tasks. Django stores passwords as secure
+password hashes.
+
+### Local account setup
+
+```powershell
+python manage.py migrate
+python manage.py runserver
+```
+
+Create an account at `/accounts/signup/`; sign in later at `/accounts/login/`.
+Tasks belong to the signed-in user and cannot be viewed or edited by other
+accounts. Django stores passwords as secure hashes.
+
+The local database is `db.sqlite3`. To keep tasks created before account
+ownership was added, sign in as the intended owner and run this once:
+
+```powershell
+python manage.py claim_legacy_todos YOUR_USERNAME
+```
+
+This only assigns tasks that do not yet have an owner. It does not move tasks
+between existing accounts.
+
+### Render deployment
+
+For persistent multi-user data, configure a managed PostgreSQL database and
+set its connection string as the web service's `DATABASE_URL`. Set the Render
+build command to `pip install -r requirements.txt && python manage.py migrate`.
+Also set:
+
+- `SECRET_KEY` to a new, private Django secret key.
+- `DEBUG` to `False`.
+
+The application uses `DATABASE_URL` when present and SQLite only for local
+development. Do not rely on a service's temporary filesystem for task data.
+Create your own account and claim any legacy tasks with
+`python manage.py claim_legacy_todos YOUR_USERNAME`; this command only assigns
+ownerless tasks and never changes tasks already owned by another user.
