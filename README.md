@@ -1,4 +1,4 @@
-# ✅ Todo List Application
+# ✅ Metrica Todo List Application
 
 > **A Professional, Full‑Stack Todo List Web Application**
 > Built with **Django**, **HTML**, **CSS**, **JavaScript**, version‑controlled using **Git & GitHub**, and **deployed online via Render**
@@ -7,7 +7,7 @@
 
 ## 🚀 Project Overview
 
-**Todo_List** is a robust, full‑stack web application that helps users efficiently manage daily tasks. The application allows users to create, update, and delete tasks in real time through a clean and intuitive interface.
+**Metrica** is a robust, full‑stack web application that helps users efficiently manage daily tasks. The application allows users to create, update, and delete tasks in real time through a clean and intuitive interface.
 
 This project demonstrates practical backend development using **Django**, frontend integration with **HTML, CSS, and JavaScript**, and real‑world **cloud deployment on Render**, making it ideal for portfolio, internship, and production‑ready use cases.
 
